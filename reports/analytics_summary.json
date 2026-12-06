@@ -1,0 +1,57 @@
+{
+  "generated_at_utc": "2026-12-06T08:48:03.822080+00:00",
+  "warehouse_records_analyzed": 45620,
+  "eda_highlights": {
+    "avg_duration_minutes": 14.95,
+    "median_duration_minutes": 11.63,
+    "avg_distance_miles": 3.28,
+    "avg_fare_usd": 18.34,
+    "total_revenue_usd": 1245183.64,
+    "peak_pickup_hour": 18,
+    "peak_hour_trips": 3253,
+    "top_pickup_zone": "Midtown Center",
+    "top_pickup_zone_trips": 2318,
+    "payment_breakdown": [
+      {
+        "payment_type_name": "Credit card",
+        "trip_count": 38140,
+        "avg_tip_pct": 25.34
+      },
+      {
+        "payment_type_name": "Cash",
+        "trip_count": 7000,
+        "avg_tip_pct": 0.0
+      },
+      {
+        "payment_type_name": "Dispute",
+        "trip_count": 323,
+        "avg_tip_pct": 0.0
+      },
+      {
+        "payment_type_name": "No charge",
+        "trip_count": 157,
+        "avg_tip_pct": 0.0
+      }
+    ]
+  },
+  "ml_duration_prediction": {
+    "model": "HistGradientBoostingRegressor",
+    "train_rows": 36496,
+    "test_rows": 9124,
+    "mae_minutes": 3.294,
+    "rmse_minutes": 5.29,
+    "r2_score": 0.8059
+  },
+  "anomaly_detection": {
+    "model": "IsolationForest(contamination=0.02)",
+    "total_anomalies": 913,
+    "anomaly_rate_pct": 2.0,
+    "anomalies_csv": "D:\\PENS\\1. MatKul\\Semester 5\\4. Data Processing Workflow\\M15\\pengerjaan\\data\\processed\\detected_anomalies.csv"
+  },
+  "figures": [
+    "D:\\PENS\\1. MatKul\\Semester 5\\4. Data Processing Workflow\\M15\\pengerjaan\\reports\\figures\\01_hourly_trip_volume_and_duration.png",
+    "D:\\PENS\\1. MatKul\\Semester 5\\4. Data Processing Workflow\\M15\\pengerjaan\\reports\\figures\\02_top_pickup_zones_revenue.png",
+    "D:\\PENS\\1. MatKul\\Semester 5\\4. Data Processing Workflow\\M15\\pengerjaan\\reports\\figures\\03_duration_prediction_actual_vs_pred.png",
+    "D:\\PENS\\1. MatKul\\Semester 5\\4. Data Processing Workflow\\M15\\pengerjaan\\reports\\figures\\04_anomaly_detection_distance_vs_fare.png"
+  ]
+}

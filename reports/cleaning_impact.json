@@ -1,0 +1,59 @@
+{
+  "computed_at_utc": "2026-12-06T08:47:44.557065+00:00",
+  "raw_row_count": 50000,
+  "clean_row_count": 45620,
+  "rows_removed_total": 4380,
+  "retention_rate_pct": 91.24,
+  "trip_duration_minutes": {
+    "before_cleaning": {
+      "mean": 15.24,
+      "median": 11.6,
+      "std": 27.15,
+      "min": 0.0,
+      "max": 1437.83
+    },
+    "after_cleaning": {
+      "mean": 14.95,
+      "median": 11.63,
+      "std": 11.9,
+      "min": 1.0,
+      "max": 169.73
+    }
+  },
+  "trip_distance_miles": {
+    "before_cleaning": {
+      "mean": 3.21,
+      "median": 1.68,
+      "std": 4.32,
+      "min": 0.0,
+      "max": 56.22
+    },
+    "after_cleaning": {
+      "mean": 3.28,
+      "median": 1.7,
+      "std": 4.37,
+      "min": 0.1,
+      "max": 56.22
+    }
+  },
+  "fare_amount_usd": {
+    "before_cleaning": {
+      "mean": 18.08,
+      "median": 12.8,
+      "std": 18.01,
+      "min": -170.0,
+      "max": 577.96
+    },
+    "after_cleaning": {
+      "mean": 18.34,
+      "median": 12.8,
+      "std": 16.86,
+      "min": 3.0,
+      "max": 325.0
+    }
+  },
+  "input_valid_rows": 45625,
+  "duplicates_removed": 0,
+  "speed_outliers_removed": 5,
+  "final_transformed_rows": 45620
+}

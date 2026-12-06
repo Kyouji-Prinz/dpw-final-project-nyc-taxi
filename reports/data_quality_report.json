@@ -1,0 +1,30 @@
+{
+  "validated_at_utc": "2026-12-06T08:47:43.078057+00:00",
+  "total_rows": 50000,
+  "valid_rows": 45625,
+  "rejected_rows": 4375,
+  "pass_rate_pct": 91.25,
+  "violation_counts": {
+    "null_timestamp": 0,
+    "invalid_duration": 658,
+    "invalid_passenger_count": 2947,
+    "invalid_trip_distance": 1162,
+    "invalid_fare_amount": 721,
+    "invalid_total_amount": 665,
+    "invalid_location_id": 0
+  },
+  "contract_rules": {
+    "min_passenger_count": 1,
+    "max_passenger_count": 6,
+    "min_trip_distance_miles": 0.1,
+    "max_trip_distance_miles": 100.0,
+    "min_fare_amount_usd": 2.5,
+    "max_fare_amount_usd": 500.0,
+    "min_total_amount_usd": 2.5,
+    "max_total_amount_usd": 1000.0,
+    "min_duration_minutes": 1.0,
+    "max_duration_minutes": 180.0,
+    "min_location_id": 1,
+    "max_location_id": 265
+  }
+}

@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Secrets & Environment
+.env
+
+# Runtime / Large Generated Artifacts
+logs/
+config/
+data/raw/
+data/processed/
+data/quarantine/
+data/warehouse/
+data/state/
+
+# OS / Office temp
+.DS_Store
+Thumbs.db
+~$*
+*.tmp
