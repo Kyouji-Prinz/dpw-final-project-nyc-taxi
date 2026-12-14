@@ -221,7 +221,6 @@ def build_dashboard_html(
       <div>
         <h1>NYC Yellow Taxi Trip Analytics — Final Project Dashboard</h1>
         <p>
-          Udi Adhahaska Arta Ananta (3324600052) &bull;
           Sumber: NYC TLC Public Data (Januari 2024, 50.000 sampel)
         </p>
       </div>
@@ -400,11 +399,6 @@ def build_dashboard_html(
         </table>
       </div>
     </section>
-
-    <footer>
-      Generated automatically from DuckDB Star Schema &amp; pipeline reports
-      &bull; Data Processing Workflow — PENS 2026
-    </footer>
   </div>
 </body>
 </html>
