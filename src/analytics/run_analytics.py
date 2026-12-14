@@ -288,6 +288,21 @@ def run_analytics_pipeline(
 
     summary_out.parent.mkdir(parents=True, exist_ok=True)
     summary_out.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+
+    # Auto-render basic HTML dashboard when all report JSONs are available
+    from src.analytics.build_dashboard import build_dashboard_html
+    from src.config import CLEANING_IMPACT_FILE, DASHBOARD_HTML_FILE, DQ_REPORT_FILE
+
+    if DQ_REPORT_FILE.exists() and CLEANING_IMPACT_FILE.exists():
+        dashboard_path = build_dashboard_html(
+            dq_path=DQ_REPORT_FILE,
+            cleaning_path=CLEANING_IMPACT_FILE,
+            analytics_path=summary_out,
+            db_path=db_path,
+            out_path=DASHBOARD_HTML_FILE,
+        )
+        summary["dashboard_html"] = str(dashboard_path)
+
     logger.info("Analytics complete: R2=%.4f, MAE=%.2f min.", r2, mae)
     return summary
 

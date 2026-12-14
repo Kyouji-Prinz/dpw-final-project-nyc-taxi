@@ -35,6 +35,7 @@ WAREHOUSE_DB_FILE = WAREHOUSE_DIR / "nyc_taxi.duckdb"
 DQ_REPORT_FILE = REPORTS_DIR / "data_quality_report.json"
 CLEANING_IMPACT_FILE = REPORTS_DIR / "cleaning_impact.json"
 ANALYTICS_SUMMARY_FILE = REPORTS_DIR / "analytics_summary.json"
+DASHBOARD_HTML_FILE = REPORTS_DIR / "dashboard.html"
 ANOMALIES_FILE = PROCESSED_DIR / "detected_anomalies.csv"
 
 

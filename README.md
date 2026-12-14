@@ -99,4 +99,4 @@ Akses **Airflow UI** di `http://localhost:8080` (Username: `airflow`, Password: 
 * **Deteksi Anomali (`IsolationForest`):** **913 perjalanan anomali (2,0%)** teridentifikasi.
 * **Insight Bisnis:** Jam tersibuk pukul **18:00** (3.253 perjalanan), zona penjemputan tersibuk **Midtown Center** (2.318 perjalanan), total omzet teranalisis **$1.245.183,64**.
 
-Laporan lengkap tersedia di [`reports/final_report.md`](reports/final_report.md) dan panduan perekaman video demo di [`docs/panduan_demo_video.md`](docs/panduan_demo_video.md).
+Laporan lengkap tersedia di [`reports/final_report.md`](reports/final_report.md), dashboard ringkas 1 halaman di [`reports/dashboard.html`](reports/dashboard.html) (cukup double-click untuk dibuka di browser), dan panduan perekaman video demo di [`docs/panduan_demo_video.md`](docs/panduan_demo_video.md).

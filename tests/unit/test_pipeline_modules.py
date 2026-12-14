@@ -141,3 +141,89 @@ def test_build_star_schema_duckdb(tmp_path):
     assert res["table_row_counts"]["dim_date"] == 1
     assert res["table_row_counts"]["dim_payment_type"] == 6
     assert res["table_row_counts"]["dim_rate_code"] == 7
+
+
+def test_build_dashboard_html(tmp_path):
+    import json
+    from src.analytics.build_dashboard import build_dashboard_html
+
+    dq_file = tmp_path / "dq.json"
+    clean_file = tmp_path / "clean.json"
+    analytics_file = tmp_path / "analytics.json"
+    out_html = tmp_path / "dashboard.html"
+
+    dq_file.write_text(
+        json.dumps({"pass_rate_pct": 91.25, "rejected_rows": 4375}), encoding="utf-8"
+    )
+    clean_file.write_text(
+        json.dumps(
+            {
+                "raw_row_count": 50000,
+                "clean_row_count": 45620,
+                "trip_duration_minutes": {
+                    "before_cleaning": {
+                        "mean": 15.2,
+                        "std": 27.1,
+                        "min": 0.0,
+                        "max": 1437.8,
+                    },
+                    "after_cleaning": {
+                        "mean": 14.9,
+                        "std": 11.9,
+                        "min": 1.0,
+                        "max": 169.7,
+                    },
+                },
+                "trip_distance_miles": {
+                    "before_cleaning": {"min": 0.0, "max": 56.2},
+                    "after_cleaning": {"min": 0.1, "max": 56.2},
+                },
+                "fare_amount_usd": {
+                    "before_cleaning": {"min": -170.0, "max": 577.9},
+                    "after_cleaning": {"min": 3.0, "max": 325.0},
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    analytics_file.write_text(
+        json.dumps(
+            {
+                "warehouse_records_analyzed": 45620,
+                "eda_highlights": {
+                    "total_revenue_usd": 1245183.64,
+                    "peak_pickup_hour": 18,
+                    "peak_hour_trips": 3253,
+                    "avg_duration_minutes": 14.95,
+                    "top_pickup_zone": "Midtown Center",
+                    "top_pickup_zone_trips": 2318,
+                },
+                "ml_duration_prediction": {
+                    "model": "HistGradientBoostingRegressor",
+                    "r2_score": 0.8059,
+                    "mae_minutes": 3.294,
+                    "rmse_minutes": 5.29,
+                    "test_rows": 9124,
+                },
+                "anomaly_detection": {
+                    "total_anomalies": 913,
+                    "anomaly_rate_pct": 2.0,
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    result = build_dashboard_html(
+        dq_path=dq_file,
+        cleaning_path=clean_file,
+        analytics_path=analytics_file,
+        db_path=tmp_path / "missing.duckdb",
+        out_path=out_html,
+    )
+    html_text = result.read_text(encoding="utf-8")
+    assert "45,620" in html_text
+    assert "91.25%" in html_text
+    assert "0.8059" in html_text
+    assert "figures/01_hourly_trip_volume_and_duration.png" in html_text
+    assert "figures/04_anomaly_detection_distance_vs_fare.png" in html_text
