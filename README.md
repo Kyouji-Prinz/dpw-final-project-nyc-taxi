@@ -6,6 +6,7 @@
 **Kelas:** 3 Sains Data Terapan B  
 **Dosen Pengampu:** Isbat Uzzin Nadhori, S.Kom., M.T.  
 **Politeknik Elektronika Negeri Surabaya (PENS)**  
+**Link Video Demo:** https://drive.google.com/drive/folders/14mS8_Te-QVIk7zVDeVhQoE_CI1VEzAse?usp=sharing  
 
 ---
 

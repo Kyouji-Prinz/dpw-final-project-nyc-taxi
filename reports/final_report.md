@@ -6,6 +6,7 @@
 **Mahasiswa:** Udi Adhahaska Arta Ananta (NRP: `3324600052`)  
 **Kelas:** 3 Sains Data Terapan B — PENS  
 **Repository GitHub:** https://github.com/Kyouji-Prinz/dpw-final-project-nyc-taxi  
+**Link Video Demo:** https://drive.google.com/drive/folders/14mS8_Te-QVIk7zVDeVhQoE_CI1VEzAse?usp=sharing  
 
 ---
 
